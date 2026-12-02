@@ -1,0 +1,13 @@
+circuit,laps,tank,stops,leg_fuel,feasible,stop_time,purchases(stop_index:units)
+Coastal Sprint,2,100,0 5 10 5 10,14 15 23 15 10,True,0,
+Coastal Sprint,2,60,0 5 10 5 10,14 15 23 15 10,True,2,3:17
+Coastal Sprint,2,45,0 5 10 5 10,14 15 23 15 10,True,4,2:22 4:10
+Coastal Sprint,2,30,0 5 10 5 10,14 15 23 15 10,True,4,2:22 3:25
+Desert Run,2,100,0 5 10 5 10,14 15 23 15 10,True,0,
+Desert Run,2,60,0 5 10 5 10,14 15 23 15 10,True,2,3:17
+Desert Run,2,45,0 5 10 5 10,14 15 23 15 10,True,4,2:22 4:10
+Desert Run,2,30,0 5 10 5 10,14 15 23 15 10,True,4,2:22 3:25
+Mountain Loop,2,100,0 5 10 5 10,15 15 24 15 9,True,0,
+Mountain Loop,2,60,0 5 10 5 10,15 15 24 15 9,True,2,3:18
+Mountain Loop,2,45,0 5 10 5 10,15 15 24 15 9,True,4,2:24 4:9
+Mountain Loop,2,30,0 5 10 5 10,15 15 24 15 9,True,4,2:24 3:24

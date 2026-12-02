@@ -1,0 +1,9 @@
+case,budget,items,dp_benefit,dp_items,greedy_benefit,greedy_items,greedy_loss,exhaustive_optimum,dp_matches_exhaustive
+supplied,10,"A(c=6,v=30) B(c=5,v=24) C(c=5,v=24)",48,B;C,30,A,18,48,True
+team_case_1,10,"P(c=7,v=15) Q(c=5,v=10) R(c=5,v=10)",20,Q;R,15,P,5,20,True
+team_case_2,20,"A(c=11,v=23) B(c=10,v=20) C(c=10,v=20) D(c=1,v=1)",40,B;C,24,A;D,16,40,True
+random_6,34,"I0(c=6,v=30) I1(c=2,v=29) I2(c=12,v=33) I3(c=5,v=29) I4(c=3,v=28) I5(c=12,v=31) I6(c=2,v=18) I7(c=8,v=24) I8(c=2,v=13)",180,I0;I1;I2;I3;I4;I6;I8,171,I1;I4;I6;I8;I3;I0;I7,9,180,True
+random_12,21,"I0(c=2,v=25) I1(c=5,v=12) I2(c=6,v=12) I3(c=5,v=30) I4(c=8,v=27) I5(c=5,v=30) I6(c=3,v=21) I7(c=9,v=31) I8(c=8,v=8) I9(c=9,v=34) I10(c=5,v=7)",119,I0;I3;I5;I9,118,I0;I6;I3;I5;I1,1,119,True
+random_13,15,"I0(c=1,v=6) I1(c=8,v=22) I2(c=7,v=35) I3(c=11,v=12) I4(c=1,v=23) I5(c=3,v=23) I6(c=9,v=37) I7(c=9,v=14)",89,I0;I4;I5;I6,87,I4;I5;I0;I2,2,89,True
+random_14,30,"I0(c=9,v=37) I1(c=12,v=14) I2(c=10,v=19) I3(c=10,v=18) I4(c=11,v=36) I5(c=3,v=7) I6(c=5,v=7) I7(c=7,v=11) I8(c=2,v=4)",92,I0;I2;I4,91,I0;I4;I5;I8;I6,1,92,True
+random_21,22,"I0(c=5,v=21) I1(c=3,v=38) I2(c=2,v=12) I3(c=9,v=3) I4(c=11,v=33) I5(c=5,v=22) I6(c=11,v=34) I7(c=12,v=21) I8(c=1,v=1) I9(c=11,v=16) I10(c=8,v=4)",107,I1;I2;I5;I6;I8,94,I1;I2;I5;I0;I8,13,107,True

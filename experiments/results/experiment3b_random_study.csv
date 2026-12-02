@@ -1,0 +1,2 @@
+instances,items_range,budget_range,seed,dp_equals_exhaustive,greedy_strictly_worse,greedy_worse_pct,mean_relative_loss_when_worse_pct,max_relative_loss_pct
+300,5-12,8-40,2026,300/300,83,27.7,6.7,23.5
