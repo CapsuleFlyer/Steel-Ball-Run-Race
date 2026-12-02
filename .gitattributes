@@ -1,2 +1,8 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Never touch these
+*.png binary
+*.ttf binary
+*.ttc binary
+*.zip binary
