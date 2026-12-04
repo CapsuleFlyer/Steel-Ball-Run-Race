@@ -1,11 +1,13 @@
 """Nitro rules, pickups, cut-in, voice lines and the in-race refuelling advice."""
 import os, sys, tempfile, unittest
+from types import SimpleNamespace
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from PIL import Image
 from src import audio
 from src.core.tracks import make_track
 from src.engine import advisor
 from src.engine.race import Race, NITRO_TIME, NITRO_COOLDOWN, NPC_OPENING, STEP
+from src.game import App, CUTIN_TIME
 from src.ui import cutin, render_background
 from tests.test_audio import make
 from tests.test_game import rider
@@ -124,12 +126,52 @@ class CutinPlacementTests(unittest.TestCase):
         for size in (1, 4 / 3, 5 / 3, 2, 8 / 3):
             self.assertEqual(cutin.banner('gyro', round(tw * size), round(th * size)).size, (round(tw * size), round(th * size)))
 
-    def test_game_puts_it_in_the_notification_column_and_moves_the_toasts_down(self):
-        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'game.py'), encoding='utf-8') as f: code = f.read()
-        self.assertIn("screens.toast('block','','X').size", code)                         # sized from the toast itself
-        self.assertIn("self.canvas.create_image(self.mw+away*image.width(),2,image=image,anchor='ne',tags='live')", code)   # toasts: x = map width, y = 2, anchor ne
-        self.assertIn("2+(i+busy)*78*size", code)                                         # toasts step down one slot while it shows
-        self.assertNotIn('CUTIN_WIDTH', code)
+    def test_game_places_the_cutin_in_the_top_right_notification_column(self):
+        class FakeImage:
+            def width(self):
+                return 552
+
+        class FakeCanvas:
+            def __init__(self):
+                self.calls = []
+
+            def create_image(self, *args, **kwargs):
+                self.calls.append((args, kwargs))
+
+        app = App.__new__(App)
+        app.mw = 1000
+        app.state = 'racing'
+        app.cutin = (0.0, 1)
+        app.race = SimpleNamespace(clock=0.0, racers=[None, object()])
+        app.canvas = FakeCanvas()
+        image = FakeImage()
+        app.cutin_image = lambda rider: image
+
+        app.draw_cutin()
+
+        self.assertEqual(len(app.canvas.calls), 1)
+        args, kwargs = app.canvas.calls[0]
+        self.assertEqual(args, (app.mw + image.width(), 2, image))
+        self.assertEqual(kwargs, {'anchor': 'ne', 'tags': 'live'})
+
+    def test_game_does_not_draw_an_expired_cutin(self):
+        class FakeCanvas:
+            def __init__(self):
+                self.calls = []
+
+            def create_image(self, *args, **kwargs):
+                self.calls.append((args, kwargs))
+
+        app = App.__new__(App)
+        app.state = 'racing'
+        app.cutin = (0.0, 1)
+        app.race = SimpleNamespace(clock=CUTIN_TIME, racers=[None, object()])
+        app.canvas = FakeCanvas()
+        app.cutin_image = lambda rider: self.fail('expired cut-in should not be rendered')
+
+        app.draw_cutin()
+
+        self.assertEqual(app.canvas.calls, [])
 
 
 if __name__ == '__main__':
