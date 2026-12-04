@@ -151,8 +151,8 @@ class CutinPlacementTests(unittest.TestCase):
 
         self.assertEqual(len(app.canvas.calls), 1)
         args, kwargs = app.canvas.calls[0]
-        self.assertEqual(args, (app.mw + image.width(), 2, image))
-        self.assertEqual(kwargs, {'anchor': 'ne', 'tags': 'live'})
+        self.assertEqual(args, (app.mw + image.width(), 2))
+        self.assertEqual(kwargs, {'image': image, 'anchor': 'ne', 'tags': 'live'})
 
     def test_game_does_not_draw_an_expired_cutin(self):
         class FakeCanvas:
