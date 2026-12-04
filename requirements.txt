@@ -2,3 +2,4 @@ numpy
 Pillow
 pygame>=2.5
 matplotlib>=3.7  # optional; only needed to regenerate experiment charts
+pytest

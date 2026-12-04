@@ -18,8 +18,6 @@ python run.py
 
 On Ubuntu, Tkinter may need: `sudo apt install python3-tk python3-pil.imagetk`
 
-Only the experiment charts need matplotlib: `pip install -r requirements-optional.txt`.
-
 ## Screens
 
 | Main menu entry | What it does |
